@@ -1,25 +1,58 @@
-import logo from './logo.svg';
-import './App.css';
-
-function App() {
+import { useState } from "react";
+export default function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Counter />;
     </div>
   );
 }
+function Counter() {
+  const [count, setCount] = useState(0);
+  const [step, setStep] = useState(0);
+  const date = new Date("June 21 2027");
+  date.setDate(date.getDate() + count);
+  function handleReset() {
+    setCount(0);
+    setStep(1);
+  }
 
-export default App;
+  return (
+    <div>
+      <div>
+        <input
+          type="range"
+          min="0"
+          max="10"
+          value={step}
+          onChange={(e) => setStep(Number(e.target.value))}
+        />
+        <span> Step: {step}</span>
+      </div>
+      <div>
+        <button onClick={() => setCount((count) => count - step)}>-</button>
+        <input
+          type="text"
+          value={count}
+          onChange={(e) => setCount(Number(e.target.value))}
+        />
+        <button onClick={() => setCount((count) => count + step)}>+</button>
+
+        <p>
+          <span>
+            {count === 0
+              ? "Today is "
+              : count > 0
+              ? `${count} days from today is`
+              : `${Math.abs(count)} days ago was`}
+          </span>
+          <span> {date.toDateString()}</span>
+        </p>
+        {count !== 0 || step !== 1 ? (
+          <div>
+            <button onClick={handleReset}>Reset</button>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
